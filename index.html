@@ -61,6 +61,17 @@
       <p id="status" class="sr-only" role="status" aria-live="polite"></p>
       <noscript><p class="no-script">Enable JavaScript to replay release scenarios. The project README also explains the real Kubernetes lab.</p></noscript>
     </section>
+    <section class="architecture" aria-labelledby="recorded-title">
+      <h2 id="recorded-title">Recorded cluster runs</h2>
+      <p>Inspect the actual Argo decision and the build that answered the active service check.</p>
+      <div class="recorded-controls">
+        <button id="load-recorded" class="secondary" type="button">Open verified CI run</button>
+        <label for="recorded-file">Import cluster JSON</label>
+        <input id="recorded-file" type="file" accept=".json,application/json">
+      </div>
+      <p id="recorded-status" role="status"></p>
+      <div id="recorded-rows" class="builds"></div>
+    </section>
     <section class="architecture" id="architecture" aria-labelledby="architecture-title">
       <h2 id="architecture-title">How the gate makes a decision</h2>
       <p>The replay runs offline. The separate kind lab uses Argo Rollouts and a real HTTP check against two Kubernetes Services.</p>

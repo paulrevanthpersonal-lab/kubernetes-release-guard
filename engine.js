@@ -62,7 +62,28 @@ const ReleaseReplay = (() => {
     };
   }
 
-  return {evaluate, makeReport};
+  function recordedReleases(evidence) {
+    if (evidence?.schema !== 'release-guard/cluster-v1' || evidence.simulated !== false
+        || typeof evidence.environment !== 'string' || !evidence.environment
+        || !Array.isArray(evidence.releases) || !evidence.releases.length || evidence.releases.length > 100) {
+      throw new TypeError('Select a cluster evidence report.');
+    }
+    return evidence.releases.map(release => {
+      const {version, phase, analysis_run, verified_ms, active_probe, candidate_probe} = release ?? {};
+      if (typeof version !== 'string' || !version || typeof analysis_run !== 'string'
+          || !['Successful', 'Failed', 'Error', 'Inconclusive'].includes(phase)
+          || !Number.isSafeInteger(verified_ms) || verified_ms < 0
+          || active_probe?.passed !== true || typeof active_probe.observed !== 'string'
+          || candidate_probe?.expected !== version || typeof candidate_probe.passed !== 'boolean'
+          || candidate_probe.passed !== (phase === 'Successful')
+          || (phase === 'Successful' && active_probe.observed !== version)) {
+        throw new TypeError('Cluster evidence contains an incomplete or inconsistent release.');
+      }
+      return { version, phase, analysisRun: analysis_run, active: active_probe.observed, durationMs: verified_ms };
+    });
+  }
+
+  return {evaluate, makeReport, recordedReleases};
 })();
 
 if (typeof module !== 'undefined') module.exports = ReleaseReplay;

@@ -5,6 +5,7 @@ const buttons = [...document.querySelectorAll('[data-case]')];
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 let report = ReleaseReplay.makeReport('regression');
 let timer;
+let recordedRequest = 0;
 
 function element(tag, text, classes) {
   const node = document.createElement(tag);
@@ -107,6 +108,47 @@ get('export').addEventListener('click', () => {
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   get('status').textContent = 'Evidence JSON downloaded.';
+});
+
+function showRecorded(evidence, source) {
+  const releases = ReleaseReplay.recordedReleases(evidence);
+  get('recorded-rows').replaceChildren(...releases.map(release => {
+    const card = element('article', '', 'panel');
+    card.append(element('h3', release.version + ' · ' + release.phase),
+      element('p', 'Active build verified: ' + release.active),
+      element('p', 'Decision and verification: ' + release.durationMs.toLocaleString() + ' ms'),
+      element('p', 'Argo analysis: ' + release.analysisRun));
+    return card;
+  }));
+  get('recorded-status').textContent = source + ' · ' + evidence.environment;
+}
+
+async function loadRecorded(read, source) {
+  const request = ++recordedRequest;
+  get('recorded-status').textContent = 'Loading cluster evidence…';
+  try {
+    const evidence = await read();
+    if (request === recordedRequest) showRecorded(evidence, source);
+  } catch (error) {
+    if (request !== recordedRequest) return;
+    get('recorded-rows').replaceChildren();
+    get('recorded-status').textContent = 'Could not load cluster evidence. ' + error.message;
+  }
+}
+
+get('load-recorded').addEventListener('click', () => loadRecorded(async () => {
+  const response = await fetch('./examples/cluster-evidence.json');
+  if (!response.ok) throw new Error('The CI report is unavailable.');
+  return response.json();
+}, 'Recorded GitHub Actions run'));
+
+get('recorded-file').addEventListener('change', ({target}) => {
+  const [file] = target.files;
+  if (!file) return;
+  loadRecorded(async () => {
+    if (file.size > 2_000_000) throw new Error('Select a JSON report below 2 MB.');
+    return JSON.parse(await file.text());
+  }, 'Imported cluster report');
 });
 
 render();

@@ -31,6 +31,9 @@ h1 i{font-style:normal;color:#a09fff;letter-spacing:-.065em}
 .primary:disabled,.secondary:disabled{opacity:.55;cursor:wait;transform:none}
 .secondary{color:var(--ink);background:#202439;border:1px solid #3a3f59}
 .secondary:hover{background:#2b3050}
+.recorded-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.recorded-controls input{max-width:100%;font:inherit;color:inherit}
+#recorded-rows article{padding:1rem;overflow-wrap:anywhere}
 .console{border:1px solid var(--border);border-radius:17px;background:var(--deep);overflow:hidden;scroll-margin-top:16px}
 .console-header,.panel header{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .console-header{padding:17px 22px;border-bottom:1px solid var(--border);background:#181b2a}

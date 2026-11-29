@@ -139,6 +139,8 @@ RELEASE_GUARD_TCP_TESTS=1 python3 -m unittest discover -s tests
 
 In that run the first decision and active-service verification took 9.7 seconds. The corrected candidate and active-service verification took 9.5 seconds. These figures include polling and describe one test cluster.
 
+Open **Recorded cluster runs** in the web console to inspect that evidence. The import control also accepts fresh JSON produced by `lab/replay_cluster.py`. Imported reports are displayed as supplied, and a successful display does not independently establish the provenance of the file.
+
 ## Project map
 
 | Path | Contents |
