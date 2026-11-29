@@ -1,0 +1,188 @@
+{
+  "schema": "release-guard/cluster-v1",
+  "simulated": false,
+  "environment": "kind-release-guard",
+  "baseline": {
+    "schema": "release-guard/probe-v1",
+    "run_id": "004cf60047c242c892e47bcc6041a0ef",
+    "started_at": "2026-11-29T06:05:40.659746+00:00",
+    "duration_ms": 94,
+    "service": "http://ticket-active:8080",
+    "expected": "v1",
+    "observed": "v1",
+    "passed": true,
+    "checks": [
+      {
+        "label": "readiness",
+        "outcome": "pass",
+        "detail": "GET /health returned HTTP 200"
+      },
+      {
+        "label": "build identity",
+        "outcome": "pass",
+        "detail": "Expected v1, observed v1"
+      },
+      {
+        "label": "create ticket",
+        "outcome": "pass",
+        "detail": "POST /tickets returned HTTP 201 from v1"
+      },
+      {
+        "label": "read back ticket",
+        "outcome": "pass",
+        "detail": "GET /tickets/4d343befd0364bb5801d1f787c815a70 returned HTTP 200 from v1; payload matched: True"
+      }
+    ],
+    "cleanup": "deleted"
+  },
+  "releases": [
+    {
+      "version": "v2",
+      "phase": "Failed",
+      "analysis_run": "tickets-5d8cfcbc6-2-pre",
+      "analysis_job": "3e85ae3f-e336-4d5c-8728-815e2f2dc797.check-ticket-workflow.1",
+      "started_at": "2026-11-29T06:05:40.877058+00:00",
+      "verified_ms": 9722,
+      "candidate_probe": {
+        "schema": "release-guard/probe-v1",
+        "run_id": "a362620036f34207bf2eb78b91c4907f",
+        "started_at": "2026-11-29T06:05:43.438543+00:00",
+        "duration_ms": 17,
+        "service": "http://ticket-preview:8080",
+        "expected": "v2",
+        "observed": "v2",
+        "passed": false,
+        "checks": [
+          {
+            "label": "readiness",
+            "outcome": "pass",
+            "detail": "GET /health returned HTTP 200"
+          },
+          {
+            "label": "build identity",
+            "outcome": "pass",
+            "detail": "Expected v2, observed v2"
+          },
+          {
+            "label": "create ticket",
+            "outcome": "fail",
+            "detail": "POST /tickets returned HTTP 503 from v2"
+          },
+          {
+            "label": "read back ticket",
+            "outcome": "skip",
+            "detail": "Preceding check failed"
+          }
+        ],
+        "cleanup": "not required"
+      },
+      "active_probe": {
+        "schema": "release-guard/probe-v1",
+        "run_id": "e06cc37d95664f3f8976e68f2c57d772",
+        "started_at": "2026-11-29T06:05:50.489513+00:00",
+        "duration_ms": 93,
+        "service": "http://ticket-active:8080",
+        "expected": "v1",
+        "observed": "v1",
+        "passed": true,
+        "checks": [
+          {
+            "label": "readiness",
+            "outcome": "pass",
+            "detail": "GET /health returned HTTP 200"
+          },
+          {
+            "label": "build identity",
+            "outcome": "pass",
+            "detail": "Expected v1, observed v1"
+          },
+          {
+            "label": "create ticket",
+            "outcome": "pass",
+            "detail": "POST /tickets returned HTTP 201 from v1"
+          },
+          {
+            "label": "read back ticket",
+            "outcome": "pass",
+            "detail": "GET /tickets/2aa77ff840cf4a608913e6f67cdee88a returned HTTP 200 from v1; payload matched: True"
+          }
+        ],
+        "cleanup": "deleted"
+      }
+    },
+    {
+      "version": "v3",
+      "phase": "Successful",
+      "analysis_run": "tickets-6b957d958-3-pre",
+      "analysis_job": "14ea78d9-8c77-47c8-a691-6cb8de3ef5ea.check-ticket-workflow.1",
+      "started_at": "2026-11-29T06:05:50.701289+00:00",
+      "verified_ms": 9499,
+      "candidate_probe": {
+        "schema": "release-guard/probe-v1",
+        "run_id": "3c887b93a5344cfda3f2e92c69322abd",
+        "started_at": "2026-11-29T06:05:53.267267+00:00",
+        "duration_ms": 18,
+        "service": "http://ticket-preview:8080",
+        "expected": "v3",
+        "observed": "v3",
+        "passed": true,
+        "checks": [
+          {
+            "label": "readiness",
+            "outcome": "pass",
+            "detail": "GET /health returned HTTP 200"
+          },
+          {
+            "label": "build identity",
+            "outcome": "pass",
+            "detail": "Expected v3, observed v3"
+          },
+          {
+            "label": "create ticket",
+            "outcome": "pass",
+            "detail": "POST /tickets returned HTTP 201 from v3"
+          },
+          {
+            "label": "read back ticket",
+            "outcome": "pass",
+            "detail": "GET /tickets/34185420b62e4337a6ae2773f2ac078b returned HTTP 200 from v3; payload matched: True"
+          }
+        ],
+        "cleanup": "deleted"
+      },
+      "active_probe": {
+        "schema": "release-guard/probe-v1",
+        "run_id": "f012935b300946a0916a0da8a41e2082",
+        "started_at": "2026-11-29T06:06:00.089894+00:00",
+        "duration_ms": 94,
+        "service": "http://ticket-active:8080",
+        "expected": "v3",
+        "observed": "v3",
+        "passed": true,
+        "checks": [
+          {
+            "label": "readiness",
+            "outcome": "pass",
+            "detail": "GET /health returned HTTP 200"
+          },
+          {
+            "label": "build identity",
+            "outcome": "pass",
+            "detail": "Expected v3, observed v3"
+          },
+          {
+            "label": "create ticket",
+            "outcome": "pass",
+            "detail": "POST /tickets returned HTTP 201 from v3"
+          },
+          {
+            "label": "read back ticket",
+            "outcome": "pass",
+            "detail": "GET /tickets/c394c5ef90754d68a669df186796457d returned HTTP 200 from v3; payload matched: True"
+          }
+        ],
+        "cleanup": "deleted"
+      }
+    }
+  ]
+}

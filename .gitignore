@@ -2,4 +2,4 @@ __pycache__/
 *.pyc
 .DS_Store
 .cluster-report-*.json
-cluster-evidence.json
+/cluster-evidence.json
