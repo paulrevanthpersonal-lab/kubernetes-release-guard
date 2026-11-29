@@ -12,7 +12,8 @@ fi
 kind create cluster --name release-guard --wait 120s
 kind_context=(kubectl --context kind-release-guard)
 "${kind_context[@]}" create namespace argo-rollouts
-"${kind_context[@]}" -n argo-rollouts apply -f https://github.com/argoproj/argo-rollouts/releases/download/v1.10.2/install.yaml
+"${kind_context[@]}" -n argo-rollouts apply --server-side -f https://github.com/argoproj/argo-rollouts/releases/download/v1.10.2/install.yaml
+"${kind_context[@]}" wait --for=condition=Established crd/rollouts.argoproj.io crd/analysisruns.argoproj.io crd/analysistemplates.argoproj.io --timeout=90s
 "${kind_context[@]}" -n argo-rollouts rollout status deploy/argo-rollouts --timeout=120s
 docker build -t release-guard:local .
 kind load docker-image release-guard:local --name release-guard

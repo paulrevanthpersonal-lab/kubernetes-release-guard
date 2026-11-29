@@ -40,6 +40,11 @@ jobs:
       - run: go install sigs.k8s.io/kind@v0.30.0
       - run: bash lab/start.sh
       - run: python lab/replay_cluster.py > cluster-evidence.json
+      - name: Print rollout state on failure
+        if: failure()
+        run: |
+          kubectl --context kind-release-guard -n release-guard get rollout,analysisrun,job,pod -o wide || true
+          kubectl --context kind-release-guard -n release-guard get analysisrun -o yaml || true
       - uses: actions/upload-artifact@v4
         with:
           name: cluster-evidence
