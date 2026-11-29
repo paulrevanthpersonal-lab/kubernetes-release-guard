@@ -1,0 +1,46 @@
+name: Verify Release Guard
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      cluster:
+        description: Run the kind and Argo rollout integration
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/*.test.cjs
+      - run: python -m unittest discover -s tests
+      - run: RELEASE_GUARD_TCP_TESTS=1 python -m unittest discover -s tests
+      - run: bash -n lab/start.sh
+  cluster:
+    if: github.event_name == 'workflow_dispatch' && inputs.cluster
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - run: go install sigs.k8s.io/kind@v0.30.0
+      - run: bash lab/start.sh
+      - run: python lab/replay_cluster.py > cluster-evidence.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cluster-evidence
+          path: cluster-evidence.json

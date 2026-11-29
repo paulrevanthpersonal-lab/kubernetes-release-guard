@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="380" viewBox="0 0 620 380" role="img" aria-labelledby="title desc">
+<title id="title">Release Guard traffic flow</title><desc id="desc">The candidate arrives at a workflow gate before promotion. User traffic takes the verified path to the stable build.</desc>
+<defs>
+ <radialGradient id="glow"><stop stop-color="#34316c" stop-opacity=".65"/><stop offset="1" stop-color="#22264a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="card" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#292d47"/><stop offset="1" stop-color="#191c2c"/></linearGradient>
+ <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#a6a4ff" opacity=".23"/></pattern>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#a9a9ff"/></marker>
+ <marker id="greenArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#79ddc7"/></marker>
+ <style>
+ text{font-family:system-ui,sans-serif} .small{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.6px}
+ .link{stroke-dasharray:10 6;animation:travel 2.6s linear infinite}
+ @keyframes travel{to{stroke-dashoffset:-64}}
+ @media(prefers-reduced-motion:reduce){.link{animation:none}}
+ </style>
+</defs>
+<ellipse cx="324" cy="186" rx="291" ry="182" fill="url(#glow)"/>
+<rect x="38" y="33" width="544" height="314" rx="18" fill="#171b2a" fill-opacity=".48" stroke="#424564"/>
+<rect x="39" y="34" width="542" height="312" rx="18" fill="url(#dots)"/>
+<path d="M39 83H581" stroke="#3b3e5a"/>
+<circle cx="62" cy="58" r="4" fill="#82dec8"/><text x="76" y="62" class="small" fill="#c9c9e1">BLUE-GREEN RELEASE PATH</text>
+<path d="M241 161H279Q297 161 297 179V199Q297 217 315 217H351" fill="none" stroke="#a9a9ff" stroke-width="2" marker-end="url(#arrow)" class="link"/>
+<path d="M438 263V281" fill="none" stroke="#79ddc7" stroke-width="2" marker-end="url(#greenArrow)"/>
+<path d="M209 269H264Q278 269 278 283V293Q278 307 292 307H331" fill="none" stroke="#79ddc7" stroke-width="2" marker-end="url(#greenArrow)"/>
+<rect x="83" y="119" width="159" height="86" rx="12" fill="url(#card)" stroke="#6b6caa"/>
+<text x="100" y="147" class="small" fill="#bfbbff">PREVIEW SERVICE</text><text x="100" y="178" font-size="20" font-weight="700" fill="#f1f1fc">Candidate v2</text>
+<rect x="354" y="170" width="170" height="93" rx="12" fill="url(#card)" stroke="#7777bd"/>
+<text x="373" y="199" class="small" fill="#bfbbff">PRE-PROMOTION</text><text x="373" y="230" font-size="20" font-weight="700" fill="#f1f1fc">Workflow gate</text>
+<rect x="96" y="246" width="113" height="46" rx="9" fill="#1c3538" stroke="#4b9a8d"/>
+<text x="116" y="274" font-size="15" font-weight="700" fill="#b6f2e5">User traffic</text>
+<rect x="334" y="284" width="165" height="46" rx="9" fill="#1c3538" stroke="#4b9a8d"/>
+<text x="352" y="312" font-size="15" font-weight="700" fill="#b6f2e5">Active · stable v1</text>
+<text x="276" y="144" class="small" fill="#b6b7d2">TEST BEFORE PROMOTION</text>
+</svg>

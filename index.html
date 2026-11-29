@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <meta name="description" content="Run a Kubernetes blue-green release simulation and inspect the evidence behind each promotion decision.">
+  <title>Kubernetes Release Guard</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="./" class="identity"><span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="m12 3 8 5v8l-8 5-8-5V8l8-5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+      </span><span>Release Guard</span></a>
+      <nav aria-label="Main navigation"><a href="#console">Lab console</a><a href="#architecture">Architecture</a><a href="./README.md">Project README <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="kicker"><span aria-hidden="true"></span> KUBERNETES RELEASE LAB</p>
+        <h1 id="page-title">Test the workflow<br><i>before it ships.</i></h1>
+        <p class="lede">A pod can look healthy while ticket creation is broken. Run a blue-green release replay and see the evidence that decides whether an update should go live.</p>
+        <a href="#console" class="primary">Open the console <span aria-hidden="true">↘</span></a>
+      </div>
+      <img class="hero-art" src="./assets/release-flow.svg" width="620" height="380" alt="The candidate reaches a workflow gate before promotion. Users remain on the stable service.">
+    </section>
+    <section id="console" class="console" aria-labelledby="console-title">
+      <header class="console-header">
+        <div><h2 id="console-title">Release console</h2><p id="mode">Simulated Kubernetes evidence</p></div>
+        <button id="export" class="secondary" type="button">Export JSON <span aria-hidden="true">↓</span></button>
+      </header>
+      <div class="workspace">
+        <aside class="rail" aria-labelledby="scenario-title">
+          <h3 id="scenario-title">Scenarios</h3>
+          <div class="scenarios">
+            <button data-case="regression" aria-pressed="true" type="button"><span class="mark red">!</span><span>Workflow regression<small>Healthy pod, broken ticket API</small></span></button>
+            <button data-case="healthy" aria-pressed="false" type="button"><span class="mark green">✓</span><span>Healthy candidate<small>Ticket survives write and read</small></span></button>
+            <button data-case="identity" aria-pressed="false" type="button"><span class="mark violet">⇄</span><span>Wrong build<small>Preview resolves to stale code</small></span></button>
+            <button data-case="timeout" aria-pressed="false" type="button"><span class="mark yellow">◷</span><span>Probe timeout<small>Readback never completes</small></span></button>
+          </div>
+          <button id="run" class="primary run" type="button"><span aria-hidden="true">▶</span> Replay scenario</button>
+        </aside>
+        <div class="results" id="results" aria-busy="false">
+          <div class="decision" id="decision" data-tone="red">
+            <div class="decision-icon" id="decision-icon" aria-hidden="true">!</div>
+            <div><p id="run-id" class="mono"></p><h3 id="decision-title"></h3><p id="decision-copy"></p></div>
+            <span class="pill" id="action-tag"></span>
+          </div>
+          <div class="builds">
+            <section class="panel" aria-labelledby="stable-heading"><header><div><p class="panel-label">ACTIVE SERVICE</p><h3 id="stable-heading">Stable build</h3></div><span id="stable-version" class="version"></span></header><div id="stable-checks"></div></section>
+            <section class="panel" aria-labelledby="preview-heading"><header><div><p class="panel-label">PREVIEW SERVICE</p><h3 id="preview-heading">Candidate build</h3></div><span id="candidate-version" class="version"></span></header><div id="candidate-checks"></div></section>
+          </div>
+          <section class="timeline panel" aria-labelledby="timeline-title"><header><h3 id="timeline-title">Decision timeline</h3><span class="mono">Relative replay time</span></header><ol id="events"></ol></section>
+        </div>
+      </div>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+      <noscript><p class="no-script">Enable JavaScript to replay release scenarios. The project README also explains the real Kubernetes lab.</p></noscript>
+    </section>
+    <section class="architecture" id="architecture" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">How the gate makes a decision</h2>
+      <p>The replay runs offline. The separate kind lab uses Argo Rollouts and a real HTTP check against two Kubernetes Services.</p>
+      <div class="steps">
+        <article><span>01</span><h3>Deploy to preview</h3><p>Give the candidate its own endpoint while the stable service keeps traffic.</p></article>
+        <article><span>02</span><h3>Create and read a ticket</h3><p>Verify the build ID and read the new ticket back before accepting the run.</p></article>
+        <article><span>03</span><h3>Promote or block</h3><p>Promote a proven build. Keep the stable service in place when evidence fails.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="./" class="identity">Kubernetes Release Guard</a><span>Cloud engineering portfolio · Paul Revanth Madasu</span></footer>
+</body>
+</html>

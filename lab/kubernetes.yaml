@@ -1,0 +1,124 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: release-guard
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticket-active
+  namespace: release-guard
+spec:
+  selector:
+    app: release-guard
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ticket-preview
+  namespace: release-guard
+spec:
+  selector:
+    app: release-guard
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: ticket-workflow
+  namespace: release-guard
+spec:
+  args:
+    - name: expected-build
+  metrics:
+    - name: check-ticket-workflow
+      count: 1
+      failureLimit: 0
+      provider:
+        job:
+          spec:
+            activeDeadlineSeconds: 20
+            backoffLimit: 0
+            template:
+              spec:
+                automountServiceAccountToken: false
+                restartPolicy: Never
+                containers:
+                  - name: probe
+                    image: release-guard:local
+                    imagePullPolicy: Never
+                    command: ["python", "/app/probe.py", "http://ticket-preview:8080", "{{args.expected-build}}"]
+                    securityContext:
+                      allowPrivilegeEscalation: false
+                      runAsNonRoot: true
+                      capabilities:
+                        drop: ["ALL"]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: tickets
+  namespace: release-guard
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: release-guard
+  template:
+    metadata:
+      labels:
+        app: release-guard
+        build-id: v1
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: tickets
+          image: release-guard:local
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: BUILD_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['build-id']
+            - name: FAULT
+              value: "none"
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 96Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 2
+  strategy:
+    blueGreen:
+      activeService: ticket-active
+      previewService: ticket-preview
+      autoPromotionEnabled: true
+      scaleDownDelaySeconds: 10
+      prePromotionAnalysis:
+        templates:
+          - templateName: ticket-workflow
+        args:
+          - name: expected-build
+            value: v1

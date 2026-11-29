@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+WORKDIR /app
+COPY service.py probe.py ./
+USER 65532:65532
+EXPOSE 8080
+CMD ["python", "/app/service.py"]
