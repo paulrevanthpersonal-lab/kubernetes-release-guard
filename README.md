@@ -135,7 +135,9 @@ The JavaScript suite checks release decisions against fixtures. The Python suite
 RELEASE_GUARD_TCP_TESTS=1 python3 -m unittest discover -s tests
 ```
 
-[The CI workflow](./.github/workflows/verify.yml) runs both test modes on pushes and pull requests. Its manual `cluster` option additionally runs the kind lab and uploads the resulting `cluster-evidence.json`. Run that workflow or the lab locally before claiming verified cluster measurements. On the development machine, the Docker engine was unavailable, so cluster execution was not locally verified.
+[The CI workflow](./.github/workflows/verify.yml) runs both test modes on pushes and pull requests. Its manual `cluster` option runs the full kind and Argo lab. A verified run blocked v2 after its ticket write failed, confirmed v1 was still active, and then promoted v3 after a passing ticket write and read. [Verified workflow run](https://github.com/paulrevanthpersonal-lab/kubernetes-release-guard/actions/runs/46231822949) · [Recorded cluster evidence](./examples/cluster-evidence.json)
+
+In that run the first decision and active-service verification took 9.7 seconds. The corrected candidate and active-service verification took 9.5 seconds. These figures include polling and describe one test cluster.
 
 ## Project map
 
